@@ -1,0 +1,59 @@
+ROUTES OUTPUT ==> 
+
+1.  GET / ==> {
+    "challenge": "Complete the Authentication Flow",
+    "instruction": "Complete the authentication flow and obtain a valid access token."
+}
+
+
+2.  POST /auth/login ==> {
+    "message": "OTP sent",
+    "loginSessionId": "8jeuc6"
+}
+
+
+3.  POST /auth/verify-otp ==> {
+    "message": "OTP verified",
+    "sessionId": "8jeuc6"
+}
+
+
+4.  POST /auth/token ==> {
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImR1amZic2kiLCJzZXNzaW9uSWQiOiI4amV1YzYiLCJpYXQiOjE3NzA5NzYyNzYsImV4cCI6MTc3MDk3NzE3Nn0.BZNwwN7hLb3zQwdoPUkvSBX9t-iWw3VugjrZnNZFeOo",
+    "expires_in": 900
+}
+
+
+5.  GET /protected ==> {
+    "message": "Access granted",
+    "user": {
+        "email": "dujfbsi",
+        "sessionId": "8jeuc6",
+        "iat": 1770976276,
+        "exp": 1770977176
+    },
+    "success_flag": "FLAG-ZHVqZmJzaV9DT01QTEVURURfQVNTSUdOTUVOVA=="
+}
+
+
+
+
+CONSOLE OUTPUT ==>
+
+Server running at http://localhost:3000
+GET /
+GET / -> 200 (40ms)
+POST /auth/login
+[OTP] Session ny97l generated. OTP: 839779
+POST /auth/login -> 200 (28ms)
+POST /auth/login
+[OTP] Session 8jeuc6 generated. OTP: 698244
+POST /auth/login -> 200 (3ms)
+POST /auth/verify-otp
+POST /auth/verify-otp -> 200 (3ms)
+POST /auth/token
+POST /auth/token -> 200 (53ms)
+GET /protected
+GET /protected -> 401 (9ms)
+GET /protected
+GET /protected -> 200 (10ms)
